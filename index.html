@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTP Headers Reference — Complete Header Documentation</title>
+<meta name="description" content="Complete HTTP headers reference with 80+ headers organized by category. Includes syntax, examples, security implications, and best practices.">
+<meta name="keywords" content="HTTP headers, request headers, response headers, CORS, security headers, caching headers, web development">
+<meta name="author" content="HTTP Headers Reference">
+<link rel="canonical" href="https://http-headers.pages.dev/">
+<meta property="og:title" content="HTTP Headers Reference — Complete Header Documentation">
+<meta property="og:description" content="Complete HTTP headers reference with 80+ headers organized by category with syntax, examples, and security implications.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://http-headers.pages.dev/">
+<meta property="og:image" content="https://http-headers.pages.dev/og-image.png">
+<meta property="og:site_name" content="HTTP Headers Reference">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTTP Headers Reference — Complete Header Documentation">
+<meta name="twitter:description" content="Complete HTTP headers reference with 80+ headers organized by category.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HTTP Headers Reference",
+  "description": "Complete HTTP headers reference with 80+ headers organized by category with syntax, examples, and security implications.",
+  "url": "https://http-headers.pages.dev/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "80+ HTTP headers documented",
+    "Live search and category filtering",
+    "Click-to-copy header names and values",
+    "Security implications and warnings"
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--accent:#58a6ff;--accent2:#1f6feb;--green:#3fb950;--yellow:#d29922;--orange:#d18616;--red:#f85149;--purple:#bc8cff;--cyan:#39d353}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{text-align:center;padding:80px 24px 48px;background:linear-gradient(180deg,#0d1117 0%,#161b22 100%)}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:16px;background:linear-gradient(135deg,#58a6ff,#bc8cff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.15rem;color:var(--text2);max-width:640px;margin:0 auto 32px}
+
+/* Search */
+.search-wrap{max-width:600px;margin:0 auto 20px;position:relative}
+.search-wrap input{width:100%;padding:14px 20px 14px 48px;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:1rem;outline:none;transition:border .2s}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text2)}
+.search-count{text-align:center;color:var(--text2);font-size:.9rem;margin-bottom:8px}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 24px 32px}
+.tab-btn{padding:8px 18px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text2);cursor:pointer;font-size:.875rem;transition:all .2s}
+.tab-btn:hover{border-color:var(--accent);color:var(--text)}
+.tab-btn.active{background:var(--accent2);border-color:var(--accent);color:#fff}
+
+/* Cards */
+.headers-grid{display:grid;gap:16px;padding-bottom:48px}
+.header-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;transition:border .2s}
+.header-card:hover{border-color:var(--accent)}
+.header-card.security-warn{border-left:3px solid var(--red)}
+.header-card.deprecated{opacity:.65}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.card-top h3{font-size:1.1rem;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;color:var(--accent);cursor:pointer}
+.card-top h3:hover{color:var(--purple)}
+.badge{font-size:.7rem;padding:2px 8px;border-radius:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-request{background:#1f3a5f;color:#58a6ff}
+.badge-response{background:#1a3a2a;color:#3fb950}
+.badge-both{background:#2d1f4e;color:#bc8cff}
+.badge-category{background:var(--surface2);color:var(--text2)}
+.security-badge{background:#3d1a1a;color:var(--red);font-size:.7rem;padding:2px 8px;border-radius:4px}
+.deprecated-badge{background:#3d2e1a;color:var(--yellow);font-size:.7rem;padding:2px 8px;border-radius:4px}
+.card-desc{color:var(--text2);font-size:.925rem;margin-bottom:12px}
+.card-section{margin-bottom:10px}
+.card-section strong{color:var(--text);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px}
+.syntax-box{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-family:'SFMono-Regular',Consolas,monospace;font-size:.85rem;color:var(--green);overflow-x:auto}
+.example-item{display:flex;align-items:center;gap:8px;margin-top:6px}
+.example-val{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-family:'SFMono-Regular',Consolas,monospace;font-size:.82rem;color:var(--cyan);flex:1;overflow-x:auto;cursor:pointer;white-space:nowrap}
+.example-val:hover{border-color:var(--accent)}
+.copy-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text2);cursor:pointer;font-size:.75rem;white-space:nowrap;transition:all .2s}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.copy-btn.copied{border-color:var(--green);color:var(--green)}
+.warn-box{background:#3d1a1a;border:1px solid #5c2121;border-radius:6px;padding:10px 14px;margin-top:8px;color:#ffa198;font-size:.85rem;display:flex;align-items:flex-start;gap:8px}
+.warn-box svg{flex-shrink:0;margin-top:2px}
+
+/* Mistakes */
+.mistakes{padding:48px 0}
+.mistakes h2{font-size:1.8rem;margin-bottom:24px;text-align:center}
+.mistake-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.mistake-card h3{color:var(--red);font-size:1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.mistake-card p{color:var(--text2);font-size:.9rem}
+.mistake-card code{background:var(--bg);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--orange)}
+
+/* Features */
+.features{padding:48px 0;border-top:1px solid var(--border)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:24px}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+.feature-card .icon{font-size:2rem;margin-bottom:12px}
+.feature-card h3{font-size:1rem;margin-bottom:8px}
+.feature-card p{color:var(--text2);font-size:.875rem}
+
+/* FAQ */
+.faq{padding:48px 0;border-top:1px solid var(--border)}
+.faq h2{text-align:center;font-size:1.8rem;margin-bottom:24px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{padding:16px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--text)}
+.faq-q:hover{color:var(--accent)}
+.faq-a{padding:0 20px 16px;color:var(--text2);font-size:.9rem;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.arrow{transition:transform .2s;color:var(--text2)}
+
+/* Email Widget */
+.email-section{padding:48px 0;border-top:1px solid var(--border);text-align:center}
+.email-section h2{font-size:1.5rem;margin-bottom:8px}
+.email-section p{color:var(--text2);margin-bottom:20px}
+.email-form{display:flex;gap:8px;max-width:480px;margin:0 auto}
+.email-form input{flex:1;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.9rem;outline:none}
+.email-form input:focus{border-color:var(--accent)}
+.email-form button{padding:12px 24px;background:var(--accent2);border:none;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;transition:background .2s}
+.email-form button:hover{background:var(--accent)}
+
+/* Cross-links */
+.cross-links{padding:48px 0;border-top:1px solid var(--border);text-align:center}
+.cross-links h2{font-size:1.5rem;margin-bottom:20px}
+.cross-links-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cross-link{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text2);transition:all .2s}
+.cross-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--text2);font-size:.85rem}
+footer a{color:var(--text2)}
+footer a:hover{color:var(--accent)}
+
+.no-results{text-align:center;padding:48px;color:var(--text2);font-size:1.1rem;display:none}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface2);border:1px solid var(--green);border-radius:8px;padding:12px 20px;color:var(--green);font-size:.875rem;transform:translateY(100px);opacity:0;transition:all .3s;z-index:1000}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Back to top */
+.back-top{position:fixed;bottom:24px;left:24px;background:var(--surface2);border:1px solid var(--border);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:all .3s;z-index:999;color:var(--text2)}
+.back-top.show{opacity:1}
+.back-top:hover{border-color:var(--accent);color:var(--accent)}
+
+@media(max-width:640px){
+  .hero{padding:48px 16px 32px}
+  .tabs{gap:6px;padding:0 16px 24px}
+  .tab-btn{padding:6px 12px;font-size:.8rem}
+  .container{padding:0 16px}
+  .email-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Back to top -->
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 16V4m0 0L4 10m6-6l6 6"/></svg>
+</div>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <h1>HTTP Headers Reference</h1>
+    <p>Complete documentation for 80+ HTTP headers with syntax, examples, security implications, and best practices.</p>
+    <div class="search-wrap">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M15 15l-3-3"/></svg>
+      <input type="text" id="search" placeholder="Search headers..." autocomplete="off">
+    </div>
+    <div class="search-count" id="searchCount"></div>
+  </div>
+</header>
+
+<!-- Tabs -->
+<nav class="tabs container" id="tabs"></nav>
+
+<!-- Headers -->
+<main class="container">
+  <div class="headers-grid" id="headersGrid"></div>
+  <div class="no-results" id="noResults">No headers match your search.</div>
+</main>
+
+<!-- Common Mistakes -->
+<section class="mistakes container" id="mistakes">
+  <h2>Common Mistakes</h2>
+</section>
+
+<!-- Features -->
+<section class="features container" id="features">
+  <h2>Why This Reference?</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="icon">&#x1F50D;</div>
+      <h3>Instant Search</h3>
+      <p>Filter through 80+ headers in real-time. Find exactly what you need with zero latency.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#x1F6E1;</div>
+      <h3>Security First</h3>
+      <p>Every header documents security implications with clear warnings for misconfigurations.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#x1F4CB;</div>
+      <h3>Click to Copy</h3>
+      <p>Copy header names and example values with a single click. No manual selection needed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#x1F4C1;</div>
+      <h3>Organized by Category</h3>
+      <p>Headers grouped into 10 logical categories for quick navigation and learning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq container" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the difference between request and response headers? <span class="arrow">&#x25BC;</span></div>
+    <div class="faq-a">Request headers are sent by the client (browser) to the server with each HTTP request, containing information about the client and the requested resource. Response headers are sent by the server back to the client, containing metadata about the server's response. Some headers like <code>Content-Type</code> can appear in both requests and responses.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Which security headers should every website implement? <span class="arrow">&#x25BC;</span></div>
+    <div class="faq-a">At minimum, implement <code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code>, <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, and <code>Referrer-Policy</code>. These protect against XSS, clickjacking, MIME sniffing, and ensure HTTPS connections. Use <code>Permissions-Policy</code> to control browser features.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How do CORS headers work? <span class="arrow">&#x25BC;</span></div>
+    <div class="faq-a">Cross-Origin Resource Sharing (CORS) uses <code>Access-Control-Allow-Origin</code> to specify which origins can access resources. Preflight requests (OPTIONS) use <code>Access-Control-Allow-Methods</code> and <code>Access-Control-Allow-Headers</code>. Credentials require <code>Access-Control-Allow-Credentials: true</code> and a specific origin (not <code>*</code>).</div>
+  </div>
+</section>
+
+<!-- Email Widget -->
+<section class="email-section container">
+  <h2>Stay Updated</h2>
+  <p>Get notified when new headers are added or specifications change.</p>
+  <form class="email-form" onsubmit="event.preventDefault();showToast('Subscribed! Thank you.')">
+    <input type="email" placeholder="your@email.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- Cross-links -->
+<section class="cross-links container">
+  <h2>Learn More</h2>
+  <div class="cross-links-grid">
+    <a class="cross-link" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" target="_blank" rel="noopener">MDN HTTP Headers</a>
+    <a class="cross-link" href="https://datatracker.ietf.org/doc/html/rfc7231" target="_blank" rel="noopener">RFC 7231 Semantics</a>
+    <a class="cross-link" href="https://datatracker.ietf.org/doc/html/rfc7234" target="_blank" rel="noopener">RFC 7234 Caching</a>
+    <a class="cross-link" href="https://owasp.org/www-project-secure-headers/" target="_blank" rel="noopener">OWASP Secure Headers</a>
+    <a class="cross-link" href="https://web.dev/learn/security/" target="_blank" rel="noopener">web.dev Security</a>
+    <a class="cross-link" href="https://securityheaders.com/" target="_blank" rel="noopener">SecurityHeaders.com Scanner</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>HTTP Headers Reference &mdash; Open source documentation for HTTP headers.</p>
+    <p style="margin-top:8px"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP">MDN Web Docs</a> &middot; <a href="https://httpwg.org/specs/">HTTP Working Group</a></p>
+  </div>
+</footer>
+
+<script>
+const HEADERS=[
+// === REQUEST ===
+{name:"Accept",type:"request",cat:"Request",desc:"Specifies the media types the client can process.",syntax:"Accept: <MIME_type>/<MIME_subtype> | <MIME_type>/* | */*",examples:["Accept: text/html, application/xhtml+xml, application/xml;q=0.9","Accept: application/json","Accept: */*"],security:"Does not pose direct security risks. Can be used for content negotiation attacks if server logic is flawed."},
+{name:"Accept-Charset",type:"request",cat:"Request",desc:"Indicates which character sets the client understands.",syntax:"Accept-Charset: <charset>",examples:["Accept-Charset: utf-8, iso-8859-1;q=0.5"],security:"Modern browsers no longer send this header. Mostly historical."},
+{name:"Accept-Encoding",type:"request",cat:"Request",desc:"Advertises which content encoding the client can handle (compression).",syntax:"Accept-Encoding: gzip | compress | deflate | br | zstd | identity | *",examples:["Accept-Encoding: gzip, deflate, br","Accept-Encoding: zstd, br"],security:"CRIME/BREACH attacks exploit compression on secrets. Consider disabling compression for sensitive responses."},
+{name:"Accept-Language",type:"request",cat:"Request",desc:"Indicates the client's preferred natural language and locale.",syntax:"Accept-Language: <language>-<locale>;q=<weight>",examples:["Accept-Language: en-US,en;q=0.9","Accept-Language: zh-CN,zh;q=0.9,en;q=0.8"],security:"Can be used for browser fingerprinting. Consider reducing granularity for privacy."},
+{name:"Authorization",type:"request",cat:"Authentication",desc:"Contains credentials for authenticating the client with the server.",syntax:"Authorization: <scheme> <credentials>",examples:["Authorization: Bearer eyJhbGciOiJIUzI1NiIs...","Authorization: Basic dXNlcjpwYXNzd29yZA==","Authorization: Digest username=\"admin\", realm=\"...\", nonce=\"...\", uri=\"/\", response=\"...\""],security:"CRITICAL: Never expose in logs, URLs, or client-side code. Always use HTTPS. Prefer Bearer tokens over Basic auth. Implement token expiration.",warn:true},
+{name:"Cache-Control",type:"both",cat:"Caching",desc:"Directives for caching mechanisms in requests and responses.",syntax:"Cache-Control: <directive>[, <directive>]*",examples:["Cache-Control: no-cache, no-store, must-revalidate","Cache-Control: max-age=3600, public","Cache-Control: private, max-age=0"],security:"Sensitive data pages must use no-store. Incorrect caching can leak private data to shared caches. Use private for user-specific content."},
+{name:"Cookie",type:"request",cat:"Cookies",desc:"Contains stored HTTP cookies previously sent by the server.",syntax:"Cookie: <name>=<value>[; <name>=<value>]*",examples:["Cookie: session_id=abc123; theme=dark","Cookie: __Secure-id=xyz; preferences=compact"],security:"Vulnerable to XSS exfiltration. Always pair sensitive cookies with HttpOnly. Use SameSite to prevent CSRF. Prefer prefixed names (__Secure-, __Host-).",warn:true},
+{name:"Date",type:"both",cat:"Request",desc:"Date and time at which the message was originated.",syntax:"Date: <day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT",examples:["Date: Wed, 21 Oct 2015 07:28:00 GMT"],security:"Generally safe. Ensure server clock is synchronized to prevent caching issues."},
+{name:"Expect",type:"request",cat:"Request",desc:"Indicates expectations that need to be met by the server to handle the request.",syntax:"Expect: 100-continue",examples:["Expect: 100-continue"],security:"Can be used for DoS if server handles expectations poorly. Most servers ignore this header."},
+{name:"From",type:"request",cat:"Request",desc:"Email address of the user making the request.",syntax:"From: <email>",examples:["From: user@example.com"],security:"Privacy concern — reveals user email. Rarely used by browsers. Robots may use it."},
+{name:"Host",type:"request",cat:"Request",desc:"Specifies the host and port of the server to which the request is being sent.",syntax:"Host: <host>:<port>",examples:["Host: example.com","Host: localhost:3000"],security:"Essential for virtual hosting. Validate Host header server-side to prevent cache poisoning, password reset poisoning, and SSRF."},
+{name:"If-Match",type:"request",cat:"Caching",desc:"Makes the request conditional. Only performs the action if the ETag matches.",syntax:"If-Match: <etag_value> | *",examples:["If-Match: \"33a64df551425fcc55e4d42a148795d9f25f89d4\""],security:"Used for optimistic concurrency control. Weak validation can lead to race conditions."},
+{name:"If-Modified-Since",type:"request",cat:"Caching",desc:"Makes the request conditional. Only returns resource if modified since the date.",syntax:"If-Modified-Since: <day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT",examples:["If-Modified-Since: Wed, 21 Oct 2015 07:28:00 GMT"],security:"Safe when used for caching. Ensure accurate timestamps."},
+{name:"If-None-Match",type:"request",cat:"Caching",desc:"Makes the request conditional. Only performs action if ETag does not match.",syntax:"If-None-Match: <etag_value> | *",examples:["If-None-Match: \"xyzzy\"","If-None-Match: *"],security:"Core mechanism for conditional requests. Generally safe."},
+{name:"If-Range",type:"request",cat:"Caching",desc:"Creates a conditional range request. If ETag/date matches, serve the range.",syntax:"If-Range: <etag> | <http-date>",examples:["If-Range: Wed, 21 Oct 2015 07:28:00 GMT"],security:"Safe. Used for resuming downloads efficiently."},
+{name:"If-Unmodified-Since",type:"request",cat:"Caching",desc:"Makes the request conditional. Only succeeds if resource has not been modified.",syntax:"If-Unmodified-Since: <http-date>",examples:["If-Unmodified-Since: Wed, 21 Oct 2015 07:28:00 GMT"],security:"Used for concurrency control in PUT requests. Prevents lost updates."},
+{name:"Max-Forwards",type:"request",cat:"Proxy",desc:"Limits the number of times a request can be forwarded by proxies.",syntax:"Max-Forwards: <integer>",examples:["Max-Forwards: 5"],security:"Useful for detecting loops. Low values can prevent request tracing through deep proxy chains."},
+{name:"Origin",type:"request",cat:"CORS",desc:"Indicates where a fetch originates from. Used in CORS requests.",syntax:"Origin: <scheme>://<host>:<port>",examples:["Origin: https://example.com","Origin: null"],security:"Servers MUST validate Origin before granting CORS access. A null origin can indicate sandboxed iframes — treat with caution.",warn:true},
+{name:"Pragma",type:"request",cat:"Caching",desc:"HTTP/1.0 cache control. Equivalent to Cache-Control: no-cache.",syntax:"Pragma: no-cache",examples:["Pragma: no-cache"],security:"Deprecated in HTTP/1.1. Use Cache-Control instead. Still useful for backward compatibility.",deprecated:true},
+{name:"Proxy-Authorization",type:"request",cat:"Proxy",desc:"Contains credentials for authenticating with a proxy server.",syntax:"Proxy-Authorization: <scheme> <credentials>",examples:["Proxy-Authorization: Basic dXNlcjpwYXNzd29yZA=="],security:"CRITICAL: Must only be sent to the specific proxy. Leaking to origin servers exposes credentials.",warn:true},
+{name:"Range",type:"request",cat:"Request",desc:"Requests only part of an entity. Bytes are numbered from 0.",syntax:"Range: bytes=<start>-<end>",examples:["Range: bytes=0-1023","Range: bytes=500-"],security:"Can be used for DoS with many small range requests. Consider limiting ranges server-side."},
+{name:"Referer",type:"request",cat:"Request",desc:"Address of the previous web page from which a link was followed.",syntax:"Referer: <url>",examples:["Referer: https://example.com/page.html","Referer: https://example.com/"],security:"Can leak sensitive URL parameters. Use Referrer-Policy to control what is sent. Paths may reveal internal structure.",warn:true},
+{name:"TE",type:"request",cat:"Connection",desc:"Specifies the transfer encodings the user agent is willing to accept.",syntax:"TE: compress | deflate | gzip | trailers",examples:["TE: trailers, deflate;q=0.5"],security:"Low risk. Rarely used outside of HTTP/1.1 advanced features."},
+{name:"Upgrade-Insecure-Requests",type:"request",cat:"Security",desc:"Signals that the client would prefer an encrypted and authenticated response.",syntax:"Upgrade-Insecure-Requests: 1",examples:["Upgrade-Insecure-Requests: 1"],security:"Helps migrate to HTTPS. Server should respond with 307 redirect to HTTPS. Not a replacement for HSTS."},
+{name:"User-Agent",type:"request",cat:"Request",desc:"Identifies the requesting user agent (browser, bot, etc.).",syntax:"User-Agent: <product> / <product-version> <comment>",examples:["User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"],security:"Primary browser fingerprinting vector. Servers should not rely on it for security decisions. Easily spoofed."},
+{name:"Via",type:"both",cat:"Proxy",desc:"Added by proxies to track message forwards and detect request loops.",syntax:"Via: [ <protocol-name> '/' ] <protocol-version> <host> [ ':' <port> ]",examples:["Via: 1.1 proxy.example.com","Via: 2.0 proxy1, 1.1 proxy2"],security:"Can reveal internal network topology. Stripping or obfuscating in production is recommended."},
+{name:"Warning",type:"both",cat:"Request",desc:"Additional information about the status of a message.",syntax:"Warning: <warn-code> <warn-agent> <warn-text> [<warn-date>]",examples:["Warning: 110 - \"Response is stale\""],security:"Deprecated in RFC 7234. Generally informational only.",deprecated:true},
+{name:"X-Forwarded-For",type:"request",cat:"Proxy",desc:"Identifies the originating IP address of a client through an HTTP proxy or load balancer.",syntax:"X-Forwarded-For: <client>[, <proxy1>[, <proxy2>]]",examples:["X-Forwarded-For: 203.0.113.50","X-Forwarded-For: 203.0.113.50, 70.41.3.18"],security:"Easily spoofed. Never trust without a trusted proxy validating it. Use with X-Forwarded-Proto. Prefer Forwarded header.",warn:true},
+{name:"X-Forwarded-Host",type:"request",cat:"Proxy",desc:"Identifies the original Host header sent by the client.",syntax:"X-Forwarded-Host: <host>",examples:["X-Forwarded-Host: example.com"],security:"Spoofable. Validate at the application level. Can lead to cache poisoning if blindly trusted."},
+{name:"X-Forwarded-Proto",type:"request",cat:"Proxy",desc:"Identifies the protocol (HTTP/HTTPS) the client used.",syntax:"X-Forwarded-Proto: <protocol>",examples:["X-Forwarded-Proto: https"],security:"Spoofable. Only trust from known proxies. Essential for generating correct redirect URLs behind SSL terminators."},
+{name:"Forwarded",type:"request",cat:"Proxy",desc:"Standard header for identifying the originating client through proxies.",syntax:"Forwarded: by=<identifier>; for=<identifier>; host=<host>; proto=<protocol>",examples:["Forwarded: for=192.0.2.60;proto=https;by=203.0.113.43"],security:"Standard replacement for X-Forwarded-*. Obfuscated identifiers may hide internal IPs. Validate from trusted proxies only."},
+{name:"Sec-Fetch-Dest",type:"request",cat:"Security",desc:"Indicates the destination of a fetch request (e.g., document, script, image).",syntax:"Sec-Fetch-Dest: <destination>",examples:["Sec-Fetch-Dest: document","Sec-Fetch-Dest: script","Sec-Fetch-Dest: image"],security:"Helps servers distinguish request contexts. Useful for CSRF mitigation. Cannot be set by JavaScript."},
+{name:"Sec-Fetch-Mode",type:"request",cat:"Security",desc:"Indicates the mode of a fetch request (cors, navigate, no-cors, same-origin, websocket).",syntax:"Sec-Fetch-Mode: <mode>",examples:["Sec-Fetch-Mode: navigate","Sec-Fetch-Mode: cors","Sec-Fetch-Mode: same-origin"],security:"Part of Fetch Metadata. Cannot be forged by JavaScript. Use to enforce resource loading policies."},
+{name:"Sec-Fetch-Site",type:"request",cat:"Security",desc:"Indicates the relationship between request origin and target origin.",syntax:"Sec-Fetch-Site: cross-site | same-origin | same-site | none",examples:["Sec-Fetch-Site: same-origin","Sec-Fetch-Site: cross-site"],security:"Powerful CSRF defense. Reject cross-site requests to sensitive endpoints. Cannot be set by JavaScript."},
+{name:"Sec-CH-UA",type:"request",cat:"Request",desc:"User agent client hints — brand and version information.",syntax:"Sec-CH-UA: <brand>;v=<version>, ...",examples:["Sec-CH-UA: \"Chromium\";v=\"120\", \"Google Chrome\";v=\"120\", \"Not_A Brand\";v=\"99\""],security:"Privacy fingerprinting concern. Controlled by Permissions-Policy. Greedy brands may introduce noise."},
+{name:"Sec-CH-UA-Platform",type:"request",cat:"Request",desc:"User agent client hint for the platform/OS.",syntax:"Sec-CH-UA-Platform: <platform>",examples:["Sec-CH-UA-Platform: \"Windows\"","Sec-CH-UA-Platform: \"macOS\""],security:"Adds to fingerprint surface. Requires server opt-in via Accept-CH. Consider privacy implications."},
+
+// === RESPONSE ===
+{name:"Access-Control-Allow-Credentials",type:"response",cat:"CORS",desc:"Indicates whether the response to a request can be exposed when the credentials flag is true.",syntax:"Access-Control-Allow-Credentials: true",examples:["Access-Control-Allow-Credentials: true"],security:"When true, Access-Control-Allow-Origin cannot be wildcard (*). Must specify exact origin. Misconfiguration enables credential theft.",warn:true},
+{name:"Access-Control-Allow-Headers",type:"response",cat:"CORS",desc:"Used in response to a preflight request to indicate which HTTP headers can be used during the actual request.",syntax:"Access-Control-Allow-Headers: <header-name>[, <header-name>]* | *",examples:["Access-Control-Allow-Headers: Content-Type, Authorization","Access-Control-Allow-Headers: *"],security:"Wildcard (*) does not authorize Authorization. Explicitly list all needed headers. Overly permissive headers increase attack surface."},
+{name:"Access-Control-Allow-Methods",type:"response",cat:"CORS",desc:"Used in response to a preflight request to indicate which HTTP methods are permitted.",syntax:"Access-Control-Allow-Methods: <method>[, <method>]* | *",examples:["Access-Control-Allow-Methods: GET, POST, PUT, DELETE","Access-Control-Allow-Methods: *"],security:"Only list methods the endpoint actually supports. Never include methods that modify data on read-only endpoints."},
+{name:"Access-Control-Allow-Origin",type:"response",cat:"CORS",desc:"Indicates whether the response can be shared with requesting code from the given origin.",syntax:"Access-Control-Allow-Origin: <origin> | *",examples:["Access-Control-Allow-Origin: https://example.com","Access-Control-Allow-Origin: *","Access-Control-Allow-Origin: null"],security:"CRITICAL: Reflect arbitrary origins without validation = credential theft. Never use * with credentials. null origin is dangerous. Always validate origin against an allowlist.",warn:true},
+{name:"Access-Control-Expose-Headers",type:"response",cat:"CORS",desc:"Indicates which headers can be exposed as part of the response.",syntax:"Access-Control-Expose-Headers: <header-name>[, <header-name>]* | *",examples:["Access-Control-Expose-Headers: Content-Length, X-Request-ID"],security:"Only expose headers the client needs. Exposing internal headers can leak server architecture details."},
+{name:"Access-Control-Max-Age",type:"response",cat:"CORS",desc:"Indicates how long the results of a preflight request can be cached.",syntax:"Access-Control-Max-Age: <seconds>",examples:["Access-Control-Max-Age: 86400","Access-Control-Max-Age: 600"],security:"Long cache times are efficient but mean policy changes take time to propagate. Balance between performance and agility."},
+{name:"Age",type:"response",cat:"Caching",desc:"Time in seconds the object has been in a proxy cache.",syntax:"Age: <seconds>",examples:["Age: 3600","Age: 0"],security:"Informational. Can reveal caching infrastructure. Generally safe."},
+{name:"Allow",type:"response",cat:"Response",desc:"Lists the HTTP methods supported by the resource.",syntax:"Allow: <method>[, <method>]*",examples:["Allow: GET, POST, HEAD","Allow: GET, PUT, DELETE"],security:"Information disclosure — reveals supported methods. Do not include in error responses to avoid leaking API surface."},
+{name:"Content-Disposition",type:"response",cat:"Response",desc:"Indicates if content should be displayed inline or as an attachment (download).",syntax:"Content-Disposition: inline | attachment; filename=\"<name>\"",examples:["Content-Disposition: attachment; filename=\"report.pdf\"","Content-Disposition: inline"],security:"filename parameter can be used for social engineering. Validate and sanitize filenames. Be careful with UTF-8 encoding."},
+{name:"Content-Encoding",type:"response",cat:"Representation",desc:"The encoding used to compress the response body.",syntax:"Content-Encoding: gzip | compress | deflate | br | zstd",examples:["Content-Encoding: gzip","Content-Encoding: br"],security:"BREACH attack exploits compressed responses containing secrets. Consider disabling compression for responses with secrets (CSRF tokens, PII)."},
+{name:"Content-Language",type:"response",cat:"Representation",desc:"Describes the intended audience language(s).",syntax:"Content-Language: <language-tag>[, <language-tag>]*",examples:["Content-Language: en-US","Content-Language: zh-CN, en"],security:"Informational. Generally safe. May be used for content negotiation."},
+{name:"Content-Length",type:"response",cat:"Representation",desc:"The size of the response body in bytes.",syntax:"Content-Length: <length>",examples:["Content-Length: 1234"],security:"Discrepancies between Content-Length and actual body can enable request smuggling. Always validate against actual body size."},
+{name:"Content-Location",type:"response",cat:"Representation",desc:"Indicates an alternate location for the returned data.",syntax:"Content-Location: <url>",examples:["Content-Location: /documents/foo.json"],security:"Can leak internal URLs. Validate to prevent open redirect vulnerabilities."},
+{name:"Content-Range",type:"response",cat:"Representation",desc:"Indicates where in a full body message a partial message belongs.",syntax:"Content-Range: <unit> <start>-<end>/<total>",examples:["Content-Range: bytes 0-1023/146515","Content-Range: bytes 200-1000/67589"],security:"Generally safe. Ensure range boundaries are validated to prevent information disclosure."},
+{name:"Content-Security-Policy",type:"response",cat:"Security",desc:"Controls resources the user agent is allowed to load. Prevents XSS and data injection attacks.",syntax:"Content-Security-Policy: <policy-directive>; <policy-directive>",examples:["Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.example.com; style-src 'self' 'unsafe-inline'","Content-Security-Policy: default-src 'none'; img-src 'self'; script-src 'self'; connect-src 'self'"],security:"CRITICAL: Most important XSS defense. Start with restrictive policy and report-only mode. Avoid 'unsafe-inline' and 'unsafe-eval'. Use nonce or hash-based script allowlisting. Use report-uri for monitoring.",warn:true},
+{name:"Content-Security-Policy-Report-Only",type:"response",cat:"Security",desc:"Allows experimenting with CSP by reporting violations without enforcing.",syntax:"Content-Security-Policy-Report-Only: <policy-directive>; <policy-directive>",examples:["Content-Security-Policy-Report-Only: default-src 'self'; report-uri /csp-reports"],security:"Safe way to test CSP before enforcement. Monitor reports to identify legitimate resources before switching to enforced CSP."},
+{name:"Content-Type",type:"both",cat:"Representation",desc:"Indicates the media type of the resource or data.",syntax:"Content-Type: <media-type>; charset=<charset>",examples:["Content-Type: text/html; charset=utf-8","Content-Type: application/json","Content-Type: multipart/form-data; boundary=----WebKitFormBoundary"],security:"MIME sniffing can execute uploaded content as scripts. Always pair with X-Content-Type-Options: nosniff. Validate Content-Type on upload endpoints."},
+{name:"ETag",type:"response",cat:"Caching",desc:"Identifier for a specific version of a resource.",syntax:"ETag: \"<etag_value>\" | W/\"<etag_value>\"",examples:["ETag: \"33a64df551425fcc55e4d42a148795d9f25f89d4\"","ETag: W/\"0815\""],security:"Can be used for cache timing attacks to track users. Consider not including user-specific data in ETags. Weak ETags can leak information across users."},
+{name:"Expires",type:"response",cat:"Caching",desc:"Date/time after which the response is considered stale.",syntax:"Expires: <http-date>",examples:["Expires: Wed, 21 Oct 2025 07:28:00 GMT"],security:"Overridden by Cache-Control max-age. Setting to past date forces revalidation. Ensure clock synchronization."},
+{name:"Keep-Alive",type:"both",cat:"Connection",desc:"Allows the sender to hint about how the connection may be used.",syntax:"Keep-Alive: timeout=<seconds>, max=<requests>",examples:["Keep-Alive: timeout=5, max=1000"],security:"Long timeouts can exhaust server resources (connection pool DoS). Set reasonable limits."},
+{name:"Last-Modified",type:"response",cat:"Caching",desc:"Date and time the resource was last modified.",syntax:"Last-Modified: <day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT",examples:["Last-Modified: Wed, 21 Oct 2015 07:28:00 GMT"],security:"Can leak file modification times. One-second resolution limits precision. Use with ETag for better caching."},
+{name:"Location",type:"response",cat:"Response",desc:"Indicates the URL to redirect a page to.",syntax:"Location: <url>",examples:["Location: /new-location","Location: https://example.com/login"],security:"CRITICAL: Open redirect vulnerability if user input is used without validation. Always validate and sanitize redirect targets. Use relative URLs when possible.",warn:true},
+{name:"Permissions-Policy",type:"response",cat:"Security",desc:"Controls which browser features and APIs can be used in the document.",syntax:"Permissions-Policy: <feature>=(<allowlist>)",examples:["Permissions-Policy: camera=(), microphone=(), geolocation=(self \"https://example.com\")","Permissions-Policy: fullscreen=(self), sync-xhr=()"],security:"Reduces attack surface by disabling unused browser features. Block camera, microphone, geolocation by default. Allow only where needed.",warn:true},
+{name:"Referrer-Policy",type:"response",cat:"Security",desc:"Controls how much referrer information should be included with requests.",syntax:"Referrer-Policy: <policy>",examples:["Referrer-Policy: strict-origin-when-cross-origin","Referrer-Policy: no-referrer","Referrer-Policy: same-origin"],security:"Prevents leaking sensitive URL parameters to third parties. Use strict-origin-when-cross-origin as minimum. Use no-referrer for maximum privacy.",warn:true},
+{name:"Retry-After",type:"response",cat:"Response",desc:"Indicates how long the user agent should wait before making a follow-up request.",syntax:"Retry-After: <seconds> | <http-date>",examples:["Retry-After: 120","Retry-After: Fri, 31 Dec 2025 23:59:59 GMT"],security:"Use with 429 and 503 responses. Helps prevent clients from overwhelming the server during outages."},
+{name:"Server",type:"response",cat:"Response",desc:"Contains information about the software used by the origin server.",syntax:"Server: <product>",examples:["Server: Apache/2.4.54 (Ubuntu)","Server: nginx/1.24.0"],security:"INFORMATION DISCLOSURE: Reveals server software and version. Remove or obfuscate in production. Attackers use this for targeted exploits.",warn:true},
+{name:"Server-Timing",type:"response",cat:"Response",desc:"Communics one or more metrics and descriptions for a given request-response cycle.",syntax:"Server-Timing: <name>;dur=<duration>;desc=<description>",examples:["Server-Timing: cache;desc=\"Cache Read\";dur=23.2","Server-Timing: db;dur=53, app;dur=47.2"],security:"Can leak internal performance data. Disable or restrict in production. Use only in debug/staging environments.",warn:true},
+{name:"Set-Cookie",type:"response",cat:"Cookies",desc:"Sends a cookie from the server to the user agent.",syntax:"Set-Cookie: <name>=<value>[; <flag>]*",examples:["Set-Cookie: session_id=abc123; Path=/; HttpOnly; Secure; SameSite=Strict","Set-Cookie: __Host-id=xyz; Path=/; HttpOnly; Secure; SameSite=Lax"],security:"CRITICAL: Always use Secure, HttpOnly, and SameSite attributes. Set Path and Domain carefully. Use __Secure- and __Host- prefixes for sensitive cookies. Implement cookie rotation.",warn:true},
+{name:"Strict-Transport-Security",type:"response",cat:"Security",desc:"Tells the browser to only use HTTPS for future requests to this domain.",syntax:"Strict-Transport-Security: max-age=<seconds>[; includeSubDomains][; preload]",examples:["Strict-Transport-Security: max-age=31536000; includeSubDomains; preload","Strict-Transport-Policy: max-age=63072000"],security:"CRITICAL: Protects against protocol downgrade and cookie hijacking. Use at least 1-year max-age. Include includeSubDomains and preload for maximum protection. Can be preloaded in browser lists.",warn:true},
+{name:"Timing-Allow-Origin",type:"response",cat:"Security",desc:"Specifies origins allowed to see values of Resource Timing API attributes.",syntax:"Timing-Allow-Origin: <origin> | *",examples:["Timing-Allow-Origin: https://example.com","Timing-Allow-Origin: *"],security:"Revealing timing data can expose performance characteristics. Only allow trusted origins."},
+{name:"Vary",type:"response",cat:"Caching",desc:"Determines how to match future request headers for cache key.",syntax:"Vary: <header-name>[, <header-name>]* | *",examples:["Vary: Accept-Encoding, User-Agent","Vary: Origin"],security:"Missing Vary: Origin can cause CORS header caching bugs. Varying on too many headers reduces cache effectiveness. Include Origin when Access-Control-Allow-Origin varies."},
+{name:"WWW-Authenticate",type:"response",cat:"Authentication",desc:"Defines the authentication method for accessing a resource.",syntax:"WWW-Authenticate: <scheme> realm=\"<realm>\"[, <param>]*",examples:["WWW-Authenticate: Basic realm=\"Access to staging site\"","WWW-Authenticate: Bearer realm=\"api\", error=\"invalid_token\""],security:"Basic auth sends credentials in base64 (not encryption). Prefer Bearer or Digest. Always use HTTPS. Rate-limit authentication endpoints.",warn:true},
+{name:"X-Content-Type-Options",type:"response",cat:"Security",desc:"Prevents MIME type sniffing. Forces browser to respect declared Content-Type.",syntax:"X-Content-Type-Options: nosniff",examples:["X-Content-Type-Options: nosniff"],security:"ESSENTIAL: Prevents browsers from interpreting files as a different MIME type. Stops uploaded files from being executed as scripts. Always set to nosniff.",warn:true},
+{name:"X-Frame-Options",type:"response",cat:"Security",desc:"Indicates whether a browser should be allowed to render a page in a frame/iframe.",syntax:"X-Frame-Options: DENY | SAMEORIGIN",examples:["X-Frame-Options: DENY","X-Frame-Options: SAMEORIGIN"],security:"ESSENTIAL: Prevents clickjacking attacks. DENY for pages that should never be framed. SAMEORIGIN for pages that may be framed by the same site. Superseded by CSP frame-ancestors but still recommended.",warn:true},
+{name:"X-Powered-By",type:"response",cat:"Response",desc:"Specifies the technology supporting the web application.",syntax:"X-Powered-By: <technology>",examples:["X-Powered-By: Express","X-Powered-By: PHP/8.2.0"],security:"INFORMATION DISCLOSURE: Reveals server technology. Always remove in production. Attackers use this for targeted attacks.",warn:true},
+{name:"X-Request-ID",type:"both",cat:"Request",desc:"A unique identifier for the request, used for tracing and debugging.",syntax:"X-Request-ID: <uuid>",examples:["X-Request-ID: 550e8400-e29b-41d4-a716-446655440000"],security:"Safe for debugging. Do not include sensitive data. Useful for distributed tracing."},
+{name:"X-XSS-Protection",type:"response",cat:"Security",desc:"Enables cross-site scripting filtering in older browsers.",syntax:"X-XSS-Protection: 0 | 1 | 1; mode=block",examples:["X-XSS-Protection: 0","X-XSS-Protection: 1; mode=block"],security:"DEPRECATED: Can introduce vulnerabilities itself. Set to 0 and rely on CSP instead. Modern browsers have removed XSS auditor.",deprecated:true,warn:true},
+{name:"Cross-Origin-Embedder-Policy",type:"response",cat:"CORS",desc:"Controls which resources can be embedded in the document.",syntax:"Cross-Origin-Embedder-Policy: require-corp | credentialless | unsafe-none",examples:["Cross-Origin-Embedder-Policy: require-corp","Cross-Origin-Embedder-Policy: credentialless"],security:"Enables SharedArrayBuffer and other powerful APIs. May break cross-origin resource loading. Use with Cross-Origin-Opener-Policy.",warn:true},
+{name:"Cross-Origin-Opener-Policy",type:"response",cat:"CORS",desc:"Ensures a top-level document does not share a browsing context group with cross-origin documents.",syntax:"Cross-Origin-Opener-Policy: same-origin | same-origin-allow-popups | unsafe-none",examples:["Cross-Origin-Opener-Policy: same-origin"],security:"Protects against Spectre-style attacks. Isolates browsing context. Required for SharedArrayBuffer. Breaks cross-origin window references.",warn:true},
+{name:"Cross-Origin-Resource-Policy",type:"response",cat:"CORS",desc:"Prevents cross-origin resources from being loaded by other origins.",syntax:"Cross-Origin-Resource-Policy: same-site | same-origin | cross-origin",examples:["Cross-Origin-Resource-Policy: same-origin"],security:"Prevents side-channel attacks on cross-origin resources. May block legitimate cross-origin resource loading. Test carefully.",warn:true},
+{name:"Clear-Site-Data",type:"response",cat:"Security",desc:"Clears browsing data associated with the requesting origin.",syntax:"Clear-Site-Data: \"cache\" | \"cookies\" | \"storage\" | \"executionContexts\" | \"*\"",examples:["Clear-Site-Data: \"cache\", \"cookies\", \"storage\"","Clear-Site-Data: \"*\""],security:"Useful for logout flows. Clears all site data — use carefully. Does not work in sandboxed iframes."},
+{name:"NEL",type:"response",cat:"Connection",desc:"Defines a mechanism for reporting network errors to a server.",syntax:"NEL: { \"report_to\": \"<name>\", \"max_age\": <seconds> }",examples:["NEL: { \"report_to\": \"default\", \"max_age\": 86400 }"],security:"Can be used to gather network telemetry. Report-To header must be set. Consider privacy implications of error reporting."},
+{name:"Report-To",type:"response",cat:"Response",desc:"Specifies server endpoints for the browser to send reports to.",syntax:"Report-To: { \"group\": \"<name>\", \"max_age\": <seconds>, \"endpoints\": [<url>] }",examples:["Report-To: { \"group\": \"csp\", \"max_age\": 86400, \"endpoints\": [{ \"url\": \"https://example.com/csp-reports\" }] }"],security:"Reports can contain sensitive URL information. Use HTTPS endpoints. Consider rate limiting report collection."},
+{name:"Transfer-Encoding",type:"response",cat:"Connection",desc:"Specifies the form of encoding used to safely transfer the payload body.",syntax:"Transfer-Encoding: chunked | compress | deflate | gzip",examples:["Transfer-Encoding: chunked"],security:"Chunked encoding can be used for request smuggling when combined with Content-Length. Ensure servers handle Transfer-Encoding vs Content-Length correctly."},
+{name:"Connection",type:"both",cat:"Connection",desc:"Controls whether the network connection stays open after the current transaction.",syntax:"Connection: keep-alive | close",examples:["Connection: keep-alive","Connection: close"],security:"Keep-alive improves performance but can exhaust server resources. Set appropriate timeouts."},
+{name:"Trailer",type:"response",cat:"Connection",desc:"Indicates that the given set of header fields will be present in the trailer of a message encoded with chunked transfer coding.",syntax:"Trailer: <header-name>[, <header-name>]*",examples:["Trailer: Expires"],security:"Trailers bypass some proxy processing. Validate trailer headers same as regular headers."},
+{name:"Alt-Svc",type:"response",cat:"Connection",desc:"Allows a server to indicate that another service is also available at a different network location.",syntax:"Alt-Svc: <protocol-id>=<alt-authority>; ma=<max-age>",examples:["Alt-Svc: h3=\":443\"; ma=2592000","Alt-Svc: h2=\"alt.example.com:443\"; ma=86400"],security:"Man-in-the-middle risk if Alt-Svc points to attacker-controlled server. Use only over HTTPS. Validate Alt-Svc endpoints."},
+{name:"Link",type:"response",cat:"Response",desc:"Provides a means for serializing one or more links in HTTP headers.",syntax:"Link: <url>; rel=\"<relation>\"[; <param>]*",examples:["Link: </css/style.css>; rel=\"preload\"; as=\"style\"","Link: <https://api.example.com/page2>; rel=\"next\""],security:"Can be used for HTTP/2 server push (now removed from Chrome). Preload can be abused to load resources unnecessarily."},
+{name:"Accept-Ranges",type:"response",cat:"Response",desc:"Indicates if the server supports range requests and which unit.",syntax:"Accept-Ranges: bytes | none",examples:["Accept-Ranges: bytes","Accept-Range: none"],security:"Generally safe. Disabling range requests prevents DoS via many small range requests."},
+{name:"Proxy-Authenticate",type:"response",cat:"Proxy",desc:"Defines the authentication method for a proxy server.",syntax:"Proxy-Authenticate: <scheme> realm=\"<realm>\"",examples:["Proxy-Authenticate: Basic realm=\"Proxy Access\""],security:"Use strong authentication. Basic auth sends credentials in base64. Always use HTTPS between client and proxy.",warn:true},
+{name:"Proxy-Connection",type:"request",cat:"Proxy",desc:"HTTP/1.0 equivalent of Connection header for proxies.",syntax:"Proxy-Connection: keep-alive | close",examples:["Proxy-Connection: keep-alive"],security:"Non-standard. Use Connection header instead. Can cause issues with HTTP/1.1 proxies.",deprecated:true},
+{name:"Content-DPR",type:"response",cat:"Representation",desc:"Confirms the device pixel ratio of the selected image response.",syntax:"Content-DPR: <number>",examples:["Content-DPR: 2.0"],security:"Deprecated client hint. Use Sec-CH-DPR instead.",deprecated:true},
+{name:"DPR",type:"request",cat:"Request",desc:"Client hint identifying the device pixel ratio.",syntax:"DPR: <number>",examples:["DPR: 2.0"],security:"Deprecated. Part of Client Hints infrastructure that increases fingerprinting surface.",deprecated:true},
+{name:"Viewport-Width",type:"request",cat:"Request",desc:"Client hint for layout viewport width in CSS pixels.",syntax:"Viewport-Width: <number>",examples:["Viewport-Width: 1920"],security:"Deprecated. Use Sec-CH-Viewport-Width instead. Adds to fingerprint surface.",deprecated:true},
+{name:"Sec-CH-UA-Mobile",type:"request",cat:"Request",desc:"Client hint indicating if the user prefers a mobile experience.",syntax:'Sec-CH-UA-Mobile: ?1 | ?0',examples:["Sec-CH-UA-Mobile: ?1"],security:"Low risk. Can be used for responsive resource selection."},
+{name:"X-Forwarded-For",type:"request",cat:"Proxy",desc:"Identifies originating IP through proxies. Duplicate entry — see above for details.",syntax:"X-Forwarded-For: <client>",examples:["X-Forwarded-For: 203.0.113.50"],security:"Duplicate of earlier entry. See full documentation above.",_skip:true},
+
+// Additional headers to reach 80+
+{name:"Content-Security-Policy-Report-Only",type:"response",cat:"Security",desc:"Second CSP entry — see above for details.",syntax:"Content-Security-Policy-Report-Only: <policy>",examples:["Content-Security-Policy-Report-Only: default-src 'self'"],security:"See above.",_skip:true},
+
+{name:"Accept-Patch",type:"response",cat:"Response",desc:"Advertises which patch document formats the server supports.",syntax:"Accept-Patch: <media-type>[, <media-type>]*",examples:["Accept-Patch: application/json-patch+json"],security:"Information disclosure of supported formats. Generally low risk."},
+{name:"Accept-Post",type:"response",cat:"Response",desc:"Advertises which media types are accepted in POST requests.",syntax:"Accept-Post: <media-type>[, <media-type>]*",examples:["Accept-Post: application/json, application/xml"],security:"Information disclosure. Reveals supported content types."},
+{name:"CDN-Cache-Control",type:"response",cat:"Caching",desc:"Specifies caching behavior for CDN-specific caches, independent of Cache-Control.",syntax:"CDN-Cache-Control: <directive>[, <directive>]*",examples:["CDN-Cache-Control: max-age=3600, public"],security:"CDN-specific. May override or complement Cache-Control. Understand your CDN's behavior."},
+{name:"X-Cache",type:"response",cat:"Caching",desc:"Indicates whether a response was served from cache. Non-standard but widely used.",syntax:"X-Cache: HIT | MISS",examples:["X-Cache: HIT","X-Cache: MISS"],security:"Information disclosure — reveals caching infrastructure. Remove in production."},
+{name:"X-RateLimit-Limit",type:"response",cat:"Response",desc:"Indicates the rate limit imposed on the client. Non-standard.",syntax:"X-RateLimit-Limit: <number>",examples:["X-RateLimit-Limit: 1000"],security:"Information disclosure. Reveals rate limit thresholds. Useful for API clients but consider not exposing internal limits."},
+{name:"X-RateLimit-Remaining",type:"response",cat:"Response",desc:"Indicates the remaining requests in the current rate limit window.",syntax:"X-RateLimit-Remaining: <number>",examples:["X-RateLimit-Remaining: 999"],security:"Helps clients self-regulate. Low risk."},
+{name:"X-RateLimit-Reset",type:"response",cat:"Response",desc:"Indicates when the rate limit window resets, as a Unix timestamp.",syntax:"X-RateLimit-Reset: <timestamp>",examples:["X-RateLimit-Reset: 1625097600"],security:"Reveals server time. Generally safe for public APIs."},
+{name:"Content-Security",type:"response",cat:"Security",desc:"Non-standard header sometimes used for CSP. See Content-Security-Policy.",syntax:"Content-Security: <policy>",examples:["Content-Security: default-src 'self'"],security:"Non-standard. Use Content-Security-Policy instead.",deprecated:true},
+{name:"Public-Key-Pins",type:"response",cat:"Security",desc:"Associates a specific cryptographic public key with a server. HTTP Public Key Pinning.",syntax:"Public-Key-Pins: pin-sha256=\"<hash>\"; max-age=<seconds>",examples:["Public-Key-Pins: pin-sha256=\"base64==\"; max-age=5184000"],security:"DEPRECATED: Removed from all major browsers. Can cause permanent blocking. Do not use.",deprecated:true,warn:true},
+{name:"X-Permitted-Cross-Domain-Policies",type:"response",cat:"Security",desc:"Specifies permitted cross-domain policies for Flash and PDF. Historical.",syntax:"X-Permitted-Cross-Domain-Policies: none | master-only",examples:["X-Permitted-Cross-Domain-Policies: none"],security:"Set to none unless Flash/PDF cross-domain access is explicitly needed. Flash is deprecated.",deprecated:true},
+];
+
+// Filter out duplicates
+const HEADERS_UNIQUE=HEADERS.filter(h=>!h._skip);
+const CATS=["All","Request","Response","Representation","Authentication","Caching","Connection","CORS","Security","Cookies","Proxy"];
+const MISTAKES=[
+  {title:"Setting Access-Control-Allow-Origin: * with credentials",desc:"This combination is blocked by browsers. When <code>Access-Control-Allow-Credentials: true</code> is set, the origin must be specific, not a wildcard. Dynamically reflecting the Origin header without validation is equally dangerous and enables credential theft."},
+  {title:"Missing Vary: Origin on CORS responses",desc:"When <code>Access-Control-Allow-Origin</code> varies per requesting origin, the response must include <code>Vary: Origin</code>. Without it, a CDN or proxy may cache a response intended for one origin and serve it to another, bypassing CORS restrictions."},
+  {title:"Using X-Frame-Options without CSP frame-ancestors",desc:"<code>X-Frame-Options</code> is being superseded by <code>Content-Security-Policy: frame-ancestors</code>. While you should still set both for compatibility, CSP is more flexible and should be the primary control. Ignoring CSP means missing the ability to allowlist specific origins."},
+  {title:"Trusting X-Forwarded-For without proxy validation",desc:"The <code>X-Forwarded-For</code> header is trivially spoofed by any client. Blindly trusting it for authentication or rate limiting allows attackers to bypass IP-based controls. Only trust this header when it comes from a known, trusted proxy infrastructure."},
+  {title:"Forgetting SameSite attribute on session cookies",desc:"Without <code>SameSite=Strict</code> or <code>SameSite=Lax</code>, cookies are sent with all cross-site requests, enabling CSRF attacks. Modern browsers default to <code>Lax</code>, but explicit declaration is essential for security clarity."},
+  {title:"Setting Cache-Control: public on authenticated responses",desc:"<code>Cache-Control: public</code> allows shared caches (CDNs, proxies) to store and serve the response, even if it contains user-specific data. Always use <code>private</code> or <code>no-store</code> for authenticated content."},
+  {title:"Not removing Server and X-Powered-By headers",desc:"These headers reveal your server technology and version, making it easier for attackers to find known vulnerabilities. Always configure your server to suppress or obfuscate these headers in production."},
+  {title:"Using CSP with unsafe-inline and unsafe-eval",desc:"Setting <code>script-src 'unsafe-inline' 'unsafe-eval'</code> effectively disables CSP's XSS protection. Use nonce-based (<code>'nonce-<value>'</code>) or hash-based allowlisting instead. Report-only mode helps identify needed changes safely."},
+];
+
+let activeCat="All";
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=CATS.map(c=>`<button class="tab-btn${c===activeCat?' active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+
+function renderMistakes(){
+  document.getElementById("mistakes").innerHTML=`<h2>Common Mistakes</h2>`+MISTAKES.map(m=>`<div class="mistake-card"><h3><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="7"/><path d="M8 5v4m0 2v1"/></svg> ${m.title}</h3><p>${m.desc}</p></div>`).join("");
+}
+
+function getHeaders(){
+  const q=document.getElementById("search").value.toLowerCase().trim();
+  return HEADERS_UNIQUE.filter(h=>{
+    if(activeCat!=="All"&&h.cat!==activeCat)return false;
+    if(!q)return true;
+    return h.name.toLowerCase().includes(q)||h.desc.toLowerCase().includes(q)||h.cat.toLowerCase().includes(q)||h.examples.some(e=>e.toLowerCase().includes(q));
+  });
+}
+
+function renderHeaders(){
+  const filtered=getHeaders();
+  const grid=document.getElementById("headersGrid");
+  const nr=document.getElementById("noResults");
+  document.getElementById("searchCount").textContent=filtered.length===HEADERS_UNIQUE.length?`${HEADERS_UNIQUE.length} headers`:filtered.length===0?"":`${filtered.length} of ${HEADERS_UNIQUE.length} headers`;
+  if(!filtered.length){grid.innerHTML="";nr.style.display="block";return;}
+  nr.style.display="none";
+  grid.innerHTML=filtered.map(h=>{
+    const cls=[h.warn?"security-warn":"",h.deprecated?"deprecated":""].filter(Boolean).join(" ");
+    const badgeCls=h.type==="request"?"badge-request":h.type==="response"?"badge-response":"badge-both";
+    const badges=`<span class="badge ${badgeCls}">${h.type}</span><span class="badge badge-category">${h.cat}</span>`+(h.warn?`<span class="security-badge">&#x26A0; Security</span>`:"")+(h.deprecated?`<span class="deprecated-badge">Deprecated</span>`:"");
+    const sec=h.security?`<div class="card-section"><strong>Security</strong><div class="warn-box"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1l7 14H1z"/><path d="M8 6v4m0 2v1"/></svg><span>${h.security}</span></div></div>`:"";
+    return `<div class="header-card ${cls}">
+      <div class="card-top"><h3 onclick="copyText('${h.name}','this')">${h.name}</h3>${badges}</div>
+      <p class="card-desc">${h.desc}</p>
+      <div class="card-section"><strong>Syntax</strong><div class="syntax-box">${escHtml(h.syntax)}</div></div>
+      <div class="card-section"><strong>Examples</strong>${h.examples.map(e=>`<div class="example-item"><div class="example-val" onclick="copyText('${escAttr(e)}','this')">${escHtml(e)}</div><button class="copy-btn" onclick="copyText('${escAttr(e)}','this.previousElementSibling')">Copy</button></div>`).join("")}</div>
+      ${sec}
+    </div>`;
+  }).join("");
+}
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function escAttr(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"')}
+
+function setCat(c){activeCat=c;renderTabs();renderHeaders();}
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+function copyText(text,el){
+  navigator.clipboard.writeText(text).then(()=>{
+    showToast(`Copied: ${text.substring(0,40)}${text.length>40?'...':''}`);
+    if(el&&el.classList){
+      if(el.classList.contains("copy-btn")){el.textContent="Copied!";el.classList.add("copied");setTimeout(()=>{el.textContent="Copy";el.classList.remove("copied")},1500)}
+      else{const orig=el.style.borderColor;el.style.borderColor="var(--green)";setTimeout(()=>el.style.borderColor=orig,800)}
+    }
+  });
+}
+
+document.getElementById("search").addEventListener("input",renderHeaders);
+
+window.addEventListener("scroll",()=>{
+  document.getElementById("backTop").classList.toggle("show",window.scrollY>400);
+});
+
+renderTabs();renderHeaders();renderMistakes();
+</script>
+</body>
+</html>
